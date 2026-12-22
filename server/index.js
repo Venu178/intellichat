@@ -1,0 +1,12 @@
+import 'dotenv/config';
+import express from 'express';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import chatRouter from './chat.js';
+const app=express();
+app.use(express.json({limit:'256kb'}));
+app.use('/api',chatRouter);
+const dist=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../dist');
+app.use(express.static(dist));
+app.get('*',(_req,res)=>res.sendFile(path.join(dist,'index.html')));
+app.listen(process.env.PORT||3001,()=>console.log(`IntelliChat server listening on port ${process.env.PORT||3001}`));
