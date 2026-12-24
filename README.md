@@ -1,6 +1,7 @@
 # IntelliChat
 
 IntelliChat is a responsive React workspace for conversations with Google Gemini. It includes searchable local chat history, Markdown rendering, code copying, prompt suggestions and light and dark themes.
+🌐 **Live Demo:** [Open IntelliChat](https://venu178.github.io/intellichat/)
 
 ## Run locally
 
